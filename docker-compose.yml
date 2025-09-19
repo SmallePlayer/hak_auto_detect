@@ -1,0 +1,10 @@
+version: "3.9"
+services:
+  app:
+    build: .
+    container_name: hak_auto_detect_app
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./uploads:/app/uploads
+    restart: unless-stopped
