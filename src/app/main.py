@@ -16,15 +16,12 @@ app.add_middleware(
 )
 
 
-
 @app.post("/upload_image")
 async def upload_image(file: UploadFile = File(...)):
     image = await file.read()
     img = cv2.imdecode(np.frombuffer(image, np.uint8), cv2.IMREAD_COLOR)
+    
     return {"filename": file.filename, "size": len(image)}
-
-
-
 
 
 if __name__ == "__main__":
